@@ -3,95 +3,273 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Marsiya, robotics software developer">
-  <title>Marsiya Khaleel | Robotics Developer</title>
+  <meta name="description" content="Marsiya Khaleel K: roboticist working across robot software, hands-on hardware and operations for unmanned ground vehicles.">
+  <title>Marsiya Khaleel K | Robotics</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- ===== HEADER ===== -->
-  <header>
-    <div class="brand">
-      <h1>Marsiya Khaleel</h1>
-      <p>Robotics Software Developer</p>
-    </div>
+  <header class="site-header">
+    <a href="#top" class="logo">MK<span>.</span></a>
 
-    <nav>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="site-nav">
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">What I do</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- ===== MAIN CONTENT ===== -->
-  <main>
+  <main id="top">
 
-    <!-- About -->
-    <section id="about">
-      <h2>About Me</h2>
-      <p>
-        Hi! I'm Marsiya, a developer learning to build complete robotics systems,
-        from the robot (ROS 2) to the server (FastAPI) to the screen (React).
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <p class="eyebrow mono">// roboticist · kochi, india</p>
+      <h1>Marsiya Khaleel K</h1>
+      <p class="hero-lead">
+        I help build, test and run autonomous ground robots: keeping the
+        <strong>operations</strong> moving, getting my hands on the <strong>hardware</strong>,
+        and taking the robots out for <strong>live demos</strong>.
       </p>
-      <p>
-        I enjoy turning ideas into working software, one small step at a time.
-      </p>
-    </section>
 
-    <!-- Skills -->
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul class="skills-list">
-        <li>HTML &amp; CSS</li>
-        <li>JavaScript</li>
-        <li>React</li>
-        <li>Python &amp; FastAPI</li>
-        <li>PostgreSQL</li>
-        <li>ROS 2</li>
-        <li>Docker</li>
-        <li>Git</li>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">See my work</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+
+      <ul class="hero-stats">
+        <li><span class="stat-num">2+</span><span class="stat-label">years at a robotics startup</span></li>
+        <li><span class="stat-num">UGV</span><span class="stat-label">STRYKER testing &amp; Army demo</span></li>
+        <li><span class="stat-num">COO</span><span class="stat-label">leading operations &amp; strategy</span></li>
       </ul>
     </section>
 
-    <!-- Projects -->
-    <section id="projects">
-      <h2>Projects</h2>
-
-      <article>
-        <h3>Portfolio Website</h3>
-        <p>This website! Built with HTML, CSS and JavaScript.</p>
-      </article>
-
-      <article>
-        <h3>Task Manager</h3>
-        <p>A React app for managing daily tasks. (Coming soon)</p>
-      </article>
-
-      <article>
-        <h3>Robot Monitor</h3>
-        <p>A ROS 2 app that shows live robot data. (Coming soon)</p>
-      </article>
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="reveal">
+      <h2 class="section-title"><span class="mono">01</span> About</h2>
+      <div class="about-grid">
+        <div>
+          <p>
+            I'm a Computer Science engineer (B.Tech, KTU, 2025, with a minor in
+            Electronics &amp; Communication) and the <strong>Chief Operations Officer</strong>
+            at <strong>drubelabs</strong>, a robotics startup in Kochi.
+          </p>
+          <p>
+            My job doesn't fit in one box. One day I'm at the bench soldering, wiring and assembling,
+            the next I'm testing the <strong>STRYKER</strong> unmanned ground vehicle with
+            the team, and the next I'm planning projects with the team, working on business
+            development, or managing a live demo for the Army.
+          </p>
+          <p>
+            I learn fast and I like being the person who makes things actually work,
+            on the robot and around it. Right now I'm learning <strong>ROS 2</strong>
+            so I can work on the robot software side too.
+          </p>
+        </div>
+        <ul class="about-facts">
+          <li><span class="mono">role</span>Chief Operations Officer, drubelabs</li>
+          <li><span class="mono">focus</span>Mobile robotics &amp; UGVs</li>
+          <li><span class="mono">based</span>Ernakulam, Kerala</li>
+          <li><span class="mono">speaks</span>Malayalam · English · Hindi</li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Want to work together? Reach out:</p>
-      <ul>
-        <li>Email: <a href="mailto:marsiyakhaleel@gmail.com">marsiyakhaleel@gmail.com</a></li>
-        <li>GitHub: <a href="https://github.com/marsiya" target="_blank" rel="noopener noreferrer">github.com/Marsiya</a></li>
+    <!-- ===== WHAT I DO ===== -->
+    <section id="work" class="reveal">
+      <h2 class="section-title"><span class="mono">02</span> What I do</h2>
+      <div class="cards three">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">&lt;/&gt;</div>
+          <h3>Web</h3>
+          <p>Built the website for Scout-Bot, drubelabs' robotic beach-cleaning rover, and this portfolio too.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">⚡</div>
+          <h3>Hands-on hardware</h3>
+          <p>PCB soldering, wiring and assembly at the bench, then testing the STRYKER rover with the engineering team to find and fix issues before field trials and demos.</p>
+          <ul class="tags"><li>PCB soldering</li><li>Wiring</li><li>Assembly</li><li>Rover testing</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">◎</div>
+          <h3>Operations</h3>
+          <p>As COO, I lead operations, project execution and team coordination, and drive business development and strategy with leadership.</p>
+          <ul class="tags"><li>Operations</li><li>Strategy</li><li>Business development</li><li>Demos</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="reveal">
+      <h2 class="section-title"><span class="mono">03</span> Experience</h2>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <div class="timeline-meta mono">Sep 2025 – now</div>
+          <div class="timeline-body">
+            <h3>Chief Operations Officer <span>· D-Rube Labs &amp; Research (drubelabs), Kochi</span></h3>
+            <p class="muted">Robotics startup building autonomous systems: the STRYKER unmanned ground vehicle, DRL Sentinel OS, UAV platforms and the Scout-Bot beach-cleaning rover.</p>
+            <ul>
+              <li>Lead operations, project execution and team coordination, working with the engineering and business teams to take projects from plan to delivery.</li>
+              <li>Drive business development and strategy with the leadership team.</li>
+              <li><strong>Managed the STRYKER UGV demonstration</strong> at the KSUM-supported Indian Army × Australian Army technology exhibition, Pangode Military Station, Thiruvananthapuram (Oct 2026).</li>
+              <li>Supported the company's move from cleantech (Scout-Bot) into defence robotics.</li>
+              <li>Still hands-on: PCB soldering, wiring, assembly and rover testing.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta mono">2024 – 2025</div>
+          <div class="timeline-body">
+            <h3>Operations Officer <span>· drubelabs, Kochi</span></h3>
+            <ul>
+              <li>Ran day-to-day operations for the engineering team: planning, task coordination and progress tracking.</li>
+              <li>Built the website for Scout-Bot, the beach-cleaning rover (<a href="https://sustainable.drubelabs.com" target="_blank" rel="noopener noreferrer">sustainable.drubelabs.com</a>).</li>
+              <li>Completed drubelabs' Advanced Mobile Robotics training.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta mono">2024 – 2025</div>
+          <div class="timeline-body">
+            <h3>Strategic Development Intern <span>· Ishaniya Group, Kochi</span></h3>
+            <ul>
+              <li>Researched customers and competitors for a perfume manufacturer (B2B and direct-to-consumer) and proposed strategies to grow sales.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta mono">2021 – 2025</div>
+          <div class="timeline-body">
+            <h3>B.Tech, Computer Science &amp; Engineering <span>· MES College of Engineering &amp; Technology</span></h3>
+            <p class="muted">APJ Abdul Kalam Technological University · Minor in Electronics &amp; Communication Engineering</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="reveal">
+      <h2 class="section-title"><span class="mono">04</span> Projects</h2>
+
+      <article class="card feature">
+        <p class="eyebrow mono">// featured · work</p>
+        <h3>STRYKER UGV: testing &amp; Army demonstration</h3>
+        <p>
+          STRYKER is drubelabs' unmanned ground vehicle. I test it with the engineering team
+          before trials, and managed its demonstration at the Indian Army × Australian Army
+          technology exhibition, Pangode Military Station (Oct 2026).
+        </p>
+        <ul class="tags"><li>Rover testing</li><li>Field demo</li><li>Operations</li></ul>
+      </article>
+
+      <article class="card feature">
+        <p class="eyebrow mono">// featured · web</p>
+        <h3>Scout-Bot website</h3>
+        <p>
+          The website for Scout-Bot, drubelabs' robotic beach-cleaning rover, which picks out
+          targeted waste while leaving the beach undisturbed.
+        </p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <p class="card-link"><a href="https://sustainable.drubelabs.com" target="_blank" rel="noopener noreferrer">Visit sustainable.drubelabs.com ↗</a></p>
+      </article>
+
+      <div class="cards three">
+        <article class="card">
+          <h3>Potato Plant Disease Detection</h3>
+          <p>A CNN model that spots potato plant diseases from leaf photos, for early diagnosis on the farm.</p>
+          <ul class="tags"><li>Python</li><li>CNN</li><li>ML</li></ul>
+        </article>
+
+        <article class="card">
+          <h3>Easy Dine</h3>
+          <p>A mobile and web canteen ordering system with a digital menu, online payments, order tracking and inventory, built to cut wait times.</p>
+          <ul class="tags"><li>Full stack</li><li>Mobile</li><li>Web</li></ul>
+        </article>
+
+        <article class="card">
+          <h3>Realistic Human Models with GenAI</h3>
+          <p>Generated realistic digital models for fashion brands, so designers can try new looks without a photoshoot.</p>
+          <ul class="tags"><li>Stable Diffusion</li><li>GANs</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="reveal">
+      <h2 class="section-title"><span class="mono">05</span> Skills &amp; training</h2>
+
+      <div class="skills-grid">
+        <div>
+          <h3>Robotics</h3>
+          <ul class="tags"><li>Mobile robotics (trained)</li><li>Unmanned ground vehicles</li><li>Rover testing</li><li class="learning">ROS 2 (learning)</li></ul>
+        </div>
+        <div>
+          <h3>Hardware</h3>
+          <ul class="tags"><li>PCB soldering</li><li>Wiring</li><li>Assembly</li><li>Testing</li></ul>
+        </div>
+        <div>
+          <h3>Code</h3>
+          <ul class="tags"><li>Python</li><li>C / C++</li><li>Java</li><li>JavaScript</li><li>HTML &amp; CSS</li></ul>
+        </div>
+        <div>
+          <h3>AI / ML</h3>
+          <ul class="tags"><li>CNNs</li><li>Stable Diffusion</li><li>GANs</li><li>Data science</li></ul>
+        </div>
+        <div>
+          <h3>Operations</h3>
+          <ul class="tags"><li>Operations management</li><li>Project planning</li><li>Team coordination</li><li>Business development</li><li>Strategy</li></ul>
+        </div>
+        <div>
+          <h3>Training</h3>
+          <ul class="plain">
+            <li>Advanced Mobile Robotics · drubelabs</li>
+            <li>Intro to Machine Learning · TinkerHub MESCET, 2024</li>
+            <li>Computer Related Core · TechByHeart, 2023</li>
+            <li>Data Science with Python · TechMaghi</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="reveal contact">
+      <h2 class="section-title"><span class="mono">06</span> Contact</h2>
+      <p class="contact-lead">Working on robots, or need someone who can move between code, the bench and the plan? Let's talk.</p>
+      <a class="btn btn-primary" href="mailto:marsiyakhaleel@gmail.com">marsiyakhaleel@gmail.com</a>
+      <ul class="contact-links">
+        <li><a href="https://www.linkedin.com/in/marsiyakhaleel" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/marsi-co" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
       </ul>
     </section>
 
   </main>
 
   <!-- ===== FOOTER ===== -->
-  <footer>
-    <p>&copy; 2026 Marsiya. All rights reserved.</p>
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Marsiya Khaleel K · Built by hand with HTML, CSS &amp; JavaScript</p>
   </footer>
 
+  <script src="js/main.js"></script>
 </body>
 </html>
