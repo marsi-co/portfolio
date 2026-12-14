@@ -1,53 +1,62 @@
-// Tell the CSS that JavaScript is running (so hidden-until-scroll effects only apply when JS works)
-document.documentElement.classList.add("js");
+// =========================================================
+// Portfolio interactions: small, readable, no libraries
+// =========================================================
 
-// 1. Footer year updates itself every year
+const root = document.documentElement;
+
+// 1. Hero name animates in once the page has loaded
+requestAnimationFrame(() => root.classList.add("is-loaded"));
+
+// 2. Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// 2. Phone menu: open / close when the button is tapped
-const menuButton = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".site-nav");
+// 3. Local time in Kochi, shown in the contact section
+const timeEl = document.getElementById("local-time");
+function updateTime() {
+  const time = new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata",
+  }).format(new Date());
+  timeEl.textContent = time + " IST";
+}
+updateTime();
+setInterval(updateTime, 30000);
 
-menuButton.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", isOpen);
-});
+// 4. Nav gets a hairline once you scroll
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
 
-// Close the phone menu after a link is tapped
-nav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", false);
+// 5. Mobile menu
+const toggle = document.querySelector(".nav-toggle");
+const links = document.getElementById("nav-links");
+
+function setMenu(open) {
+  links.classList.toggle("is-open", open);
+  toggle.setAttribute("aria-expanded", open);
+  toggle.textContent = open ? "Close" : "Menu";
+}
+toggle.addEventListener("click", () => setMenu(!links.classList.contains("is-open")));
+links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+// 6. Fade sections in as they scroll into view
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+      revealObserver.unobserve(entry.target);
+    }
   });
-});
-
-// 3. Sections fade in as you scroll to them
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
+}, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-// 4. Highlight the menu link for the section you are reading
-const navLinks = document.querySelectorAll(".site-nav a");
-
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-        });
-      }
-    });
-  },
-  { rootMargin: "-45% 0px -50% 0px" }
-);
+// 7. Highlight the nav link for the section on screen
+const navLinks = links.querySelectorAll('a[href^="#"]:not(.btn)');
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + entry.target.id));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
 document.querySelectorAll("main section[id]").forEach((s) => sectionObserver.observe(s));
